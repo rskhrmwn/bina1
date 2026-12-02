@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekspedisi Kata – MPI Bahasa Indonesia Kelas 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d9f0ff;--bg2:#fff0d1;--bg3:#e8dcff;--c:#fffffff0;--c2:#f3f6ff;--tx:#25304a;--mut:#5d6882;--bd:#cfd9f2;--pri:#5b7cfa;--ok:#2eb872;--ov:#ffffff66;--hl:#fff3b8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#142238;--bg2:#241f33;--bg3:#1a2a3a;--c:#222b44f0;--c2:#2c3856;--tx:#eef1fb;--mut:#aab4cf;--bd:#43507a;--ov:#00000040;--hl:#5a4d1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#142238;--bg2:#241f33;--bg3:#1a2a3a;--c:#222b44f0;--c2:#2c3856;--tx:#eef1fb;--mut:#aab4cf;--bd:#43507a;--ov:#00000040;--hl:#5a4d1a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:var(--tx);background:var(--bg1);background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3)) fixed}
+#bgd{position:fixed;inset:0;z-index:-2;pointer-events:none}#bgd svg{width:100%;height:100%}
+#bgo{position:fixed;top:0;bottom:0;left:50%;width:min(100%,720px);transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ov) 14%,var(--ov) 86%,transparent)}
+#app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:10px 12px 28px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--c);border:2px solid var(--bd);border-radius:16px;padding:6px 10px;margin-bottom:10px;font-weight:800;font-size:15px}
+.hud .sp{flex:1}.hud button{border:0;background:var(--c2);border-radius:10px;font-size:18px;padding:4px 8px;cursor:pointer;color:var(--tx)}
+.card{background:var(--c);border:2px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 0 var(--bd)}
+.c{text-align:center}.big{font-size:56px;line-height:1.1}h1,h2{margin:.2em 0}h1{font-size:26px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:14px;padding:10px 20px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #3b57c9;margin:6px 4px 0}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3b57c9}.btn.alt{background:var(--c2);color:var(--tx);box-shadow:0 4px 0 var(--bd)}
+.op{display:block;width:100%;text-align:left;background:var(--c2);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}.op.on{border-color:var(--pri);background:var(--hl)}
+.rd{background:var(--c2);border-left:5px solid var(--pri);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.5}
+.tfr{display:flex;gap:6px;align-items:center;margin:8px 0}.tfr span{flex:1;font-size:15px}
+.tfr button{border:2px solid var(--bd);background:var(--c2);color:var(--tx);border-radius:10px;padding:6px 10px;font-weight:800;cursor:pointer;font-family:inherit}.tfr button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.fb{border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}.fb.ok{background:#d6f5e4;color:#14633a}.fb.bad{background:#fde0e1;color:#8e2327}.fb.hint{background:#fff3b8;color:#5c4a00}
+.stg{display:flex;align-items:center;gap:12px;background:var(--c);border:2px solid var(--bd);border-radius:18px;padding:12px 14px;margin-bottom:10px;position:relative}.stg .ic{font-size:34px}
+.lock{opacity:.55;filter:grayscale(1)}.act{cursor:pointer;border-color:var(--pri);animation:pg 2s infinite}.done{border-color:var(--ok);cursor:pointer}
+@keyframes pg{50%{box-shadow:0 0 0 6px #5b7cfa33}}
+.stamp{position:absolute;right:12px;top:10px;color:var(--ok);font-weight:900;border:2px solid var(--ok);border-radius:8px;padding:0 6px;transform:rotate(-8deg)}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.av{font-size:34px;border:3px solid var(--bd);background:var(--c2);border-radius:14px;padding:6px;cursor:pointer}.av.on{border-color:var(--pri);background:var(--hl)}
+input{font:inherit;font-size:18px;padding:10px;border-radius:12px;border:2px solid var(--bd);background:var(--c2);color:var(--tx);width:80%;margin:10px 0;text-align:center}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:10px 0}
+.pd{flex:1;max-width:120px;background:var(--c2);border:2px solid var(--bd);border-radius:12px 12px 0 0;padding:6px;text-align:center;font-size:13px;display:flex;flex-direction:column;justify-content:flex-end}
+.pd span{font-size:30px}.row{display:flex;gap:8px;padding:6px 8px;border-radius:10px}.row b{flex:1}.row.me,.pd.me{background:var(--hl)}
+.fine{font-size:12px;color:var(--mut);text-align:center}.sm{font-size:13px;color:var(--mut);font-weight:700}
+</style></head><body>
+<div id="bgd"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".85"><ellipse cx="90" cy="90" rx="60" ry="24"/><ellipse cx="130" cy="76" rx="40" ry="22"/><ellipse cx="700" cy="150" rx="64" ry="24"/><ellipse cx="660" cy="136" rx="38" ry="20"/></g><ellipse cx="745" cy="330" rx="26" ry="32" fill="#ff8a65"/><path d="M735 358h20l-4 18h-12z" fill="#8d6e63"/><path d="M0 600V500Q120 440 240 500V600z" fill="#b7e4c7"/><path d="M560 600V490Q680 430 800 490V600z" fill="#95d5b2"/><path d="M0 600V545Q200 505 400 565T800 545V600z" fill="#74c69d" opacity=".8"/></svg></div>
+<div id="bgo"></div><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$("#app");
+const S={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let pl=S.get("pl",{}),ckey=S.get("cur",""),me=pl[ckey]||null,muted=S.get("mute",false);
+let cur=null,qi=0,lives=3,fails=0,tries=0,lock=false,sel=[],lastMsg=-1,rs=false;
+function save(){pl[ckey]=me;S.set("pl",pl);S.set("cur",ckey)}
+/* ===== audio sintesis ===== */
+let ac,mg,mt=null;
+function au(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.4;mg.connect(ac.destination)}catch(e){}}
+function tone(f,d,ty,v,at){if(muted||!ac)return;const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.4,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d)}
+const sfx={ok(){tone(660,.15);tone(880,.25,"sine",.4,.12)},no(){tone(220,.3,"triangle")},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.3,"sine",.4,i*.13))}};
+const PEN=[262,294,330,392,440,523];
+function music(){clearTimeout(mt);if(muted||!ac)return;tone(PEN[Math.floor(Math.random()*6)],.6,"sine",.08);mt=setTimeout(music,650)}
+function tgl(){muted=!muted;S.set("mute",muted);au();if(muted)clearTimeout(mt);else music();$("#mb").textContent=muted?"🔇":"🔊"}
+document.addEventListener("click",()=>{au();if(!mt&&!muted)music()},{once:true});
+/* ===== pesan ===== */
+const P=["Hebat, NAMA!","Mantap, NAMA!","Tepat sekali, NAMA!","Kamu pintar, NAMA!"];
+const F=["Hampir, NAMA! Baca sekali lagi dengan teliti.","Tidak apa-apa, NAMA. Penjelajah hebat belajar dari salah.","Semangat, NAMA! Kamu pasti bisa.","Belum tepat, NAMA. Yuk, coba lagi."];
+function msg(a){let i;do{i=Math.floor(Math.random()*a.length)}while(i===lastMsg&&a.length>1);lastMsg=i;return a[i].replace("NAMA",esc(me.n))}
+/* ===== data Stage ===== */
+const T1="Petir terjadi saat awan bermuatan listrik positif dan negatif saling berdekatan. Perbedaan muatan itu membuat listrik meloncat dari awan ke awan lain atau ke tanah. Loncatan listrik itulah yang tampak sebagai kilat. Udara di sekitarnya memuai dengan cepat sehingga terdengar bunyi gemuruh yang disebut guntur.";
+const T2="Tanah longsor adalah bergeraknya tanah atau batuan dari lereng ke bawah. Penyebab utamanya adalah hujan deras yang membuat tanah jenuh air dan lereng gundul karena pohon ditebang. Akar pohon berfungsi menahan tanah agar tidak mudah bergeser.";
+const ST=[
+{id:1,ic:"☁️",t:"Pos Awan",sub:"Teks Eksplanasi",story:"Awan gelap menggantung di atas Pos Awan. Baca teks penjelasan dengan teliti untuk memahami bagaimana peristiwa alam terjadi.",hint:"Cari kata sebab-akibat seperti karena, sehingga, dan akibatnya di dalam teks.",q:[
+{x:T1,k:"pg",p:"Apa yang menyebabkan kilat tampak di langit?",o:["Awan yang bertabrakan dengan burung","Loncatan listrik antara awan yang muatannya berbeda","Cahaya bulan yang memantul di awan","Angin kencang yang meniup awan"],a:1},
+{x:T1,k:"pg",p:"Mengapa terdengar bunyi guntur setelah kilat?",o:["Udara di sekitar kilat memuai dengan cepat","Awan menjadi sangat dingin","Titik air jatuh ke tanah","Tanah bergetar karena gempa"],a:0},
+{x:T2,k:"mc",p:"Tindakan yang tepat untuk mencegah tanah longsor adalah ...",o:["Menanam pohon di lereng bukit","Menebang semua pohon di lereng","Membuat terasering pada lahan miring","Membiarkan lereng gundul tanpa tanaman"],a:[0,2]},
+{x:T2,k:"tf",p:"Tentukan Benar atau Salah!",o:["Akar pohon membantu menahan tanah di lereng.","Lereng yang gundul lebih aman dari longsor.","Hujan deras dapat membuat tanah jenuh air."],a:[true,false,true]},
+{x:"Kemarau panjang membuat sumber air mengering. Karena itu, masyarakat perlu berhemat air, misalnya mematikan keran saat tidak digunakan dan menampung air hujan pada musimnya.",k:"tf",p:"Tentukan Benar atau Salah!",o:["Mematikan keran saat tidak dipakai termasuk berhemat air.","Mencuci kendaraan setiap hari saat kemarau adalah tindakan bijak.","Menampung air hujan membantu persediaan air saat kemarau."],a:[true,false,true]}]},
+{id:2,ic:"🌳",t:"Hutan Dongeng",sub:"Cerita Rakyat dan Fabel",story:"Di Hutan Dongeng, para tokoh cerita menunggu. Kenali jenis cerita, watak tokoh, dan pesan moralnya.",hint:"Tanyakan pada dirimu: siapa tokohnya, apa yang terjadi, dan pelajaran apa yang bisa diambil?",q:[
+{x:"Dahulu, di sebuah desa di Jawa Tengah, seorang anak bernama Baru Klinting dihina warga dan tidak diberi makan. Ia menancapkan lidi ke tanah dan menantang warga mencabutnya, tetapi tak ada yang sanggup. Saat lidi itu dicabut, air memancar deras hingga desa tenggelam dan menjadi Rawa Pening.",k:"pg",p:"Cerita tersebut termasuk jenis ...",o:["Fabel, karena tokohnya hewan","Legenda, karena menceritakan asal-usul suatu tempat","Dongeng, karena sepenuhnya khayalan untuk hiburan","Mite, karena menceritakan kehidupan dewa"],a:1},
+{x:"Semut bekerja keras mengumpulkan makanan sepanjang musim panas, sedangkan Belalang hanya bernyanyi dan bermain. Ketika musim dingin tiba, Belalang kelaparan dan meminta makanan kepada Semut.",k:"pg",p:"Pesan moral yang tepat dari cerita tersebut adalah ...",o:["Bernyanyi lebih penting daripada bekerja","Kita harus rajin dan mempersiapkan diri untuk masa depan","Musim dingin selalu membawa kelaparan","Hewan kecil lebih kuat daripada hewan besar"],a:1},
+{k:"mc",p:"Pilih semua ciri fabel yang benar!",o:["Tokohnya hewan yang berperilaku seperti manusia","Mengandung pesan moral","Selalu menceritakan asal-usul gunung","Hewan dalam cerita dapat berbicara"],a:[0,1,3]},
+{x:"Bawang Putih mengerjakan tugas rumah dengan sabar meskipun diperlakukan tidak adil oleh ibu tirinya. Ia membantu seorang nenek tanpa mengharapkan hadiah. Sebaliknya, Bawang Merah menolong hanya karena ingin mendapat hadiah.",k:"tf",p:"Tentukan Benar atau Salah!",o:["Bawang Putih memiliki watak sabar dan tulus.","Bawang Merah menolong dengan tulus tanpa pamrih.","Cerita ini mengajarkan agar kita menolong dengan ikhlas."],a:[true,false,true]},
+{x:"Seekor kura-kura ingin ikut terbang bersama sekawanan angsa. Angsa-angsa menggigit ujung sebatang kayu, dan kura-kura menggigit bagian tengahnya. Ketika melihat orang-orang di bawah, kura-kura membuka mulut untuk bicara, lalu terjatuh.",k:"pg",p:"Amanat yang tepat dari cerita tersebut adalah ...",o:["Kita sebaiknya menahan diri dan tidak sembarang bicara","Kura-kura adalah hewan yang pandai terbang","Angsa selalu tinggal di tempat tinggi","Orang-orang suka melihat ke langit"],a:0}]},
+{id:3,ic:"⛰️",t:"Bukit Kata",sub:"Makna Denotatif dan Konotatif",story:"Bukit Kata menyimpan makna tersembunyi. Bedakan arti yang sebenarnya dan arti kiasan.",hint:"Tanyakan: apakah kata itu dipakai dengan arti sebenarnya, atau sebagai kiasan?",q:[
+{k:"pg",p:"Kalimat yang mengandung makna konotatif adalah ...",o:["Kepala adik terbentur pintu.","Ibu mencuci kepala ayam.","Ayah kesal karena Doni berkepala batu, sulit dinasihati.","Kepala botol itu terbuat dari plastik."],a:2},
+{k:"pg",p:"Makna ungkapan “buah hati” adalah ...",o:["Buah yang berbentuk hati","Anak yang disayangi","Hati yang sehat","Buah tangan untuk teman"],a:1},
+{k:"mc",p:"Pilih semua kalimat yang bermakna konotatif!",o:["Dewi dijuluki bunga desa karena cantik.","Kakek menanam bunga mawar di taman.","Penyanyi itu sedang naik daun.","Daun jatuh di halaman sekolah."],a:[0,2]},
+{k:"tf",p:"Tentukan Benar atau Salah!",o:["Kalimat “Ayah membaca koran di teras.” bermakna denotatif.","Kata “tulang punggung” pada “Ayah adalah tulang punggung keluarga” bermakna sebenarnya.","Makna konotatif adalah makna kiasan yang bukan arti sebenarnya."],a:[true,false,true]},
+{k:"pg",p:"Pada kalimat “Pak Slamet murah hati kepada para tetangga”, ungkapan “murah hati” bermakna ...",o:["Harganya murah","Suka memberi dan dermawan","Hatinya sehat","Mudah marah"],a:1}]}
+];
+/* ===== layar ===== */
+function hud(){return `<div class=hud><span onclick=avScr() style="cursor:pointer">${me.a||"🙂"} ${esc(me.n)}</span><span>⭐${me.b.length}/3</span><span id=pt>🏆 ${me.p}</span>${cur?`<span>${"❤️".repeat(Math.max(lives,0))}${"🖤".repeat(3-Math.max(lives,0))}</span>`:""}<span class=sp></span><button onclick=lbScr() title="Peringkat">🏅</button><button id=mb onclick=tgl()>${muted?"🔇":"🔊"}</button><button onclick=nameScr() title="Ganti pemain">👤</button></div>`}
+function nameScr(){cur=null;app.innerHTML=`<div class="card c"><div class=big>🧭</div><h1>Ekspedisi Kata</h1><p>Media Pembelajaran Interaktif<br>Bahasa Indonesia · Kelas 6</p><input id=nm maxlength=12 placeholder="Tulis namamu"><br><button class=btn onclick=setN()>Lanjut ➜</button></div>`}
+function setN(){const el=$("#nm"),v=el.value.trim();if(!v){el.placeholder="Nama jangan kosong ya!";el.focus();return}ckey=v.toLowerCase();me=pl[ckey]||{n:v,a:"",p:0,b:[]};save();me.a?menu():avScr()}
+const AV=["🦊","🐼","🐯","🦁","🐸","🐙","🦄","🐧","🦉","🐢","🐬","🦋"];
+function avScr(){cur=null;app.innerHTML=(me.a?hud():"")+`<div class="card c"><h2>Pilih avatarmu, ${esc(me.n)}!</h2><div class=avg>${AV.map(a=>`<button class="av ${me.a===a?"on":""}" onclick="setA('${a}')">${a}</button>`).join("")}</div><button class="btn alt" onclick="setA(AV[Math.floor(Math.random()*12)])">🎲 Acak</button><button class=btn onclick="me.a?menu():0">Mulai ➜</button></div>`}
+function setA(a){me.a=a;save();avScr()}
+function menu(){cur=null;const u=id=>id===1||me.b.includes(id-1);
+app.innerHTML=hud()+`<div class=card><h1>🧭 Ekspedisi Kata</h1><p>Halo, <b>${esc(me.n)}</b>! Taklukkan 3 Pos untuk menjadi Penjelajah Bahasa Indonesia.</p></div>`+ST.map(s=>{const d=me.b.includes(s.id),o=u(s.id);return `<div class="stg ${d?"done":o?"act":"lock"}" ${o?`onclick="go(${s.id})"`:""}><span class=ic>${o?s.ic:"🔒"}</span><div><b>Pos ${s.id}: ${s.t}</b><br><small>${s.sub}</small></div>${d?"<span class=stamp>CLEAR!</span>":""}</div>`}).join("")+`<p class=fine>Soal di game ini adalah soal latihan baru, bukan soal ASAS.</p>`}
+function go(id){cur=ST.find(s=>s.id===id);lives=3;app.innerHTML=hud()+`<div class="card c"><div class=big>${cur.ic}</div><h2>Pos ${cur.id}: ${cur.t}</h2><p>${cur.story}</p><p class=sm>Kamu punya 3 nyawa. Jawaban benar +100 poin.</p><button class=btn onclick=begin()>Mulai ➜</button></div>`}
+function begin(){qi=0;lives=3;fails=0;tries=0;lock=false;qz()}
+function qz(m,c){const q=cur.q[qi];sel=q.k==="tf"?q.o.map(()=>null):[];lock=false;
+const ops=q.k==="tf"?q.o.map((t,i)=>`<div class=tfr><span>${t}</span><button class=b${i}t onclick="tfp(${i},true)">Benar</button><button class=b${i}f onclick="tfp(${i},false)">Salah</button></div>`).join(""):q.o.map((t,i)=>`<button class=op onclick=pick(${i})>${String.fromCharCode(65+i)}. ${t}</button>`).join("");
+app.innerHTML=hud()+`<div class=card><div class=sm>${cur.ic} ${cur.t} · Soal ${qi+1}/${cur.q.length}</div>${q.x?`<div class=rd>${q.x}</div>`:""}<p><b>${q.p}</b></p><div class=sm>${q.k==="mc"?"Pilih semua jawaban yang benar.":q.k==="tf"?"Pilih Benar atau Salah untuk tiap pernyataan.":"Pilih satu jawaban."}</div><div>${ops}</div><div id=fb class="fb ${c||""}" ${m?"":"hidden"}>${m||""}</div><button class=btn id=ck onclick=chk()>Periksa</button></div>`}
+function say(t,c){const f=$("#fb");f.className="fb "+c;f.innerHTML=t;f.hidden=false}
+function pick(i){if(lock)return;const q=cur.q[qi];if(q.k==="pg")sel=[i];else sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];document.querySelectorAll(".op").forEach((e,j)=>e.classList.toggle("on",sel.includes(j)))}
+function tfp(i,v){if(lock)return;sel[i]=v;$(".b"+i+"t").classList.toggle("on",v);$(".b"+i+"f").classList.toggle("on",!v)}
+function chk(){if(lock)return;const q=cur.q[qi];let ok;
+if(q.k==="tf"){if(sel.includes(null))return say("Pilih Benar atau Salah untuk semua pernyataan ya.","hint");ok=q.a.every((v,i)=>sel[i]===v)}
+else{if(!sel.length)return say("Pilih jawabanmu dulu ya.","hint");ok=q.k==="pg"?sel[0]===q.a:sel.length===q.a.length&&q.a.every(i=>sel.includes(i))}
+if(ok){lock=true;fails=0;const g=tries?50:100;me.p+=g;save();sfx.ok();say(msg(P)+` +${g} poin ✨`,"ok");$("#pt").textContent="🏆 "+me.p;const b=$("#ck");b.textContent="Lanjut ➜";b.onclick=nextQ;return}
+tries++;fails++;lives--;sfx.no();if(lives<=0)return over();
+qz(msg(F)+(fails>=2?`<br>💡 Petunjuk: ${cur.hint}`:""),"bad")}
+function nextQ(){qi++;tries=0;qi>=cur.q.length?clr():qz()}
+function over(){app.innerHTML=hud()+`<div class="card c"><div class=big>😵</div><h2>Nyawa habis!</h2><p>Kamu jatuh, ${esc(me.n)}, tapi penjelajah hebat tidak menyerah. Poin yang sudah kamu kumpulkan tetap aman.</p><button class=btn onclick=begin()>Coba Lagi ➜</button><button class="btn alt" onclick=menu()>Ke Peta</button></div>`}
+function clr(){const first=!me.b.includes(cur.id);let bonus=0;if(first){me.b.push(cur.id);bonus=200}const all=me.b.length===ST.length;if(first&&all)bonus+=500;me.p+=bonus;save();sfx.win();
+app.innerHTML=hud()+`<div class="card c"><div class=big>${all?"🏆":"🎉"}</div><h2>${all?"TAMAT! Penjelajah Bahasa Indonesia":"Pos "+cur.id+" CLEAR!"}</h2><p>${msg(["Luar biasa, NAMA!","Kerja bagus, NAMA!","Kamu keren, NAMA!"])}</p>${bonus?`<p><b>+${bonus} poin bonus</b>${first&&all?" (termasuk bonus tamat)":""}</p>`:""}<button class=btn onclick=menu()>Ke Peta ➜</button><button class="btn alt" onclick=lbScr()>🏅 Peringkat</button></div>`}
+function lbScr(){let L=Object.values(pl).sort((a,b)=>b.p-a.p);if(!L.length)L=[{n:"A (Contoh)",a:"🦉",p:1200,b:[1,2,3]},{n:"B (Contoh)",a:"🐬",p:800,b:[1,2]},{n:"C (Contoh)",a:"🐢",p:300,b:[1]}];
+const isMe=x=>me&&x.n.toLowerCase()===me.n.toLowerCase(),idx=L.findIndex(isMe);
+const pod=[1,0,2].filter(i=>L[i]).map(i=>{const x=L[i];return `<div class="pd ${isMe(x)?"me":""}" style="height:${[140,115,95][i]}px">${["🥇","🥈","🥉"][i]}<span>${x.a}</span><b>${esc(x.n)}</b>${x.p}</div>`}).join("");
+const rows=L.slice(3,10).map((x,i)=>`<div class="row ${isMe(x)?"me":""}">#${i+4} ${x.a}<b>${esc(x.n)}${isMe(x)?" · KAMU 👈":""}</b>🏆 ${x.p}</div>`).join("");
+app.innerHTML=(me?hud():"")+`<div class=card><h2>🏅 Peringkat</h2><div class=pod>${pod}</div>${rows}${idx>=10?`<div class="row me">Peringkatmu: #${idx+1}<b>${esc(me.n)}</b>🏆 ${me.p}</div>`:""}<p class=fine>Peringkat ini hanya tersimpan di perangkat ini.</p><div class=c><button class=btn onclick="me?menu():nameScr()">⬅ Kembali</button><button class="btn alt" id=rb onclick=rst()>Reset (khusus guru)</button></div></div>`}
+function rst(){if(!rs){rs=true;$("#rb").textContent="Yakin? Tekan sekali lagi";return}rs=false;pl={};ckey="";me=null;S.set("pl",{});S.set("cur","");nameScr()}
+me?(me.a?menu():avScr()):nameScr();
+</script></body></html>
